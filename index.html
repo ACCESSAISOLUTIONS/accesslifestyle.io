@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Access Lifestyle | For the People, By the People</title>
+<meta name="description" content="Access Lifestyle — a lifestyle brand for the people, by the people. Home of Barber Money and Access Lifestyle Clothing.">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/al-square.png">
+<meta property="og:title" content="Access Lifestyle">
+<meta property="og:description" content="A lifestyle brand for the people, by the people.">
+<meta property="og:image" content="assets/al-square.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700;900&family=Inter:wght@300;400;500;600&family=Montserrat:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --black-2: #141414;
+    --black-3: #1d1d1d;
+    --gold: #d4af37;
+    --gold-light: #f1d67a;
+    --gold-dark: #9c7c1e;
+    --white: #ffffff;
+    --muted: #b9b9b9;
+    --line: rgba(212, 175, 55, 0.25);
+    --gold-grad: linear-gradient(135deg, #f8e08e 0%, #d4af37 40%, #9c7c1e 100%);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: "Inter", system-ui, sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  a { color: inherit; text-decoration: none; }
+  .container { width: min(1200px, 100% - 32px); margin-inline: auto; }
+  .serif { font-family: "Playfair Display", Georgia, serif; }
+  .gold-text {
+    background: var(--gold-grad);
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent;
+  }
+  .eyebrow {
+    font-size: .78rem; letter-spacing: .35em; text-transform: uppercase;
+    color: var(--gold); font-weight: 600;
+  }
+
+  /* ---------- Header / Nav ---------- */
+  header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(10,10,10,.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 76px; }
+  .logo { display: flex; align-items: center; gap: 12px; }
+  .logo-mark {
+    width: 42px; height: 42px; border: 2px solid var(--gold);
+    display: grid; place-items: center; transform: rotate(45deg);
+  }
+  .logo-mark span {
+    transform: rotate(-45deg);
+    font-family: "Playfair Display", serif; font-weight: 900; color: var(--gold); font-size: 1.15rem;
+  }
+  .logo-text { font-family: "Playfair Display", serif; font-weight: 700; font-size: 1.3rem; letter-spacing: .04em; }
+  .logo-text small { display: block; font-family: "Inter"; font-size: .62rem; letter-spacing: .4em; color: var(--gold); font-weight: 500; margin-top: -2px; }
+
+  .menu { display: flex; gap: 6px; list-style: none; align-items: center; }
+  .menu > li { position: relative; }
+  .menu > li > a, .menu > li > button {
+    display: flex; align-items: center; gap: 6px;
+    padding: 10px 16px; font: 500 .82rem "Inter"; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--white); background: none; border: 0; cursor: pointer; transition: color .2s;
+  }
+  .menu > li > a:hover, .menu > li > button:hover, .menu > li.active > a, .menu > li.active > button { color: var(--gold); }
+  .caret { width: 8px; height: 8px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg) translateY(-2px); transition: transform .2s; }
+  .dropdown {
+    position: absolute; top: calc(100% + 8px); left: 50%; transform: translateX(-50%) translateY(8px);
+    min-width: 230px; background: var(--black-2); border: 1px solid var(--line);
+    list-style: none; padding: 10px 0; opacity: 0; visibility: hidden; transition: all .2s ease;
+    box-shadow: 0 20px 40px rgba(0,0,0,.6);
+  }
+  .dropdown::before { content: ""; position: absolute; top: -10px; left: 0; right: 0; height: 10px; }
+  .has-dropdown:hover .dropdown, .has-dropdown:focus-within .dropdown, .has-dropdown.open .dropdown {
+    opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0);
+  }
+  .has-dropdown:hover .caret, .has-dropdown.open .caret { transform: rotate(-135deg) translateY(-2px); }
+  .dropdown a {
+    display: block; padding: 10px 22px; font-size: .9rem; color: var(--muted);
+    border-left: 2px solid transparent; transition: all .15s;
+  }
+  .dropdown a:hover { color: var(--gold); border-left-color: var(--gold); background: rgba(212,175,55,.06); }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 14px 28px; font: 600 .8rem "Inter"; letter-spacing: .18em; text-transform: uppercase;
+    border: 1px solid var(--gold); cursor: pointer; transition: all .25s;
+  }
+  .btn-gold { background: var(--gold-grad); color: var(--black); border-color: transparent; }
+  .btn-gold:hover { filter: brightness(1.1); transform: translateY(-2px); box-shadow: 0 10px 30px rgba(212,175,55,.3); }
+  .btn-outline { background: transparent; color: var(--gold); }
+  .btn-outline:hover { background: var(--gold); color: var(--black); }
+  .nav-cta { padding: 10px 20px; }
+
+  .burger { display: none; background: none; border: 0; cursor: pointer; width: 40px; height: 40px; position: relative; }
+  .burger span, .burger span::before, .burger span::after {
+    position: absolute; left: 8px; width: 24px; height: 2px; background: var(--gold); content: ""; transition: .2s;
+  }
+  .burger span { top: 19px; }
+  .burger span::before { top: -7px; left: 0; }
+  .burger span::after { top: 7px; left: 0; }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative; min-height: calc(100vh - 76px); display: flex; align-items: center;
+    background:
+      radial-gradient(ellipse at 75% 30%, rgba(212,175,55,.18), transparent 55%),
+      radial-gradient(ellipse at 10% 90%, rgba(212,175,55,.08), transparent 50%),
+      var(--black);
+    overflow: hidden;
+  }
+  .hero::after {
+    content: ""; position: absolute; inset: 0;
+    background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 80px 80px; opacity: .12; mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+    pointer-events: none;
+  }
+  .hero-inner { position: relative; z-index: 1; padding: 80px 0; }
+  .hero h1 {
+    font-family: "Playfair Display", serif; font-weight: 900;
+    font-size: clamp(2.8rem, 8vw, 6.5rem); line-height: 1.02; margin: 22px 0 26px;
+  }
+  .hero p { max-width: 560px; color: var(--muted); font-size: 1.12rem; margin-bottom: 40px; }
+  .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+  .hero-pillars { display: flex; gap: 34px; margin-top: 70px; flex-wrap: wrap; }
+  .hero-pillars span { font-size: .78rem; letter-spacing: .3em; text-transform: uppercase; color: var(--white); opacity: .75; display: flex; align-items: center; gap: 12px; }
+  .hero-pillars span::before { content: ""; width: 6px; height: 6px; background: var(--gold); transform: rotate(45deg); }
+
+  /* ---------- Marquee ---------- */
+  .marquee { border-block: 1px solid var(--line); background: var(--black-2); overflow: hidden; padding: 18px 0; }
+  .marquee-track { display: flex; gap: 60px; width: max-content; animation: scroll 30s linear infinite; }
+  .marquee-track span { font-family: "Playfair Display", serif; font-size: 1.4rem; white-space: nowrap; color: var(--white); }
+  .marquee-track span em { color: var(--gold); font-style: normal; margin-left: 60px; }
+  @keyframes scroll { to { transform: translateX(-50%); } }
+
+  /* ---------- Sections ---------- */
+  section.block { padding: 110px 0; scroll-margin-top: 76px; }
+  #join { scroll-margin-top: 76px; }
+  .section-head { text-align: center; max-width: 700px; margin: 0 auto 60px; }
+  .section-head h2 { font-family: "Playfair Display", serif; font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1.1; margin: 14px 0 18px; }
+  .section-head p { color: var(--muted); }
+  .divider { width: 70px; height: 2px; background: var(--gold-grad); margin: 0 auto; }
+
+  .pillars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; background: var(--line); border: 1px solid var(--line); }
+  .pillar {
+    background: var(--black); padding: 46px 32px; position: relative; overflow: hidden;
+    transition: background .3s; cursor: pointer;
+  }
+  .pillar::after {
+    content: ""; position: absolute; left: 0; bottom: 0; height: 3px; width: 0; background: var(--gold-grad); transition: width .35s;
+  }
+  .pillar:hover { background: var(--black-2); }
+  .pillar:hover::after { width: 100%; }
+  .pillar-num { font-family: "Playfair Display", serif; font-size: 3rem; color: transparent; -webkit-text-stroke: 1px var(--gold); line-height: 1; }
+  .pillar h3 { font-family: "Playfair Display", serif; font-size: 1.7rem; margin: 22px 0 12px; }
+  .pillar p { color: var(--muted); font-size: .95rem; margin-bottom: 24px; }
+  .pillar .link { color: var(--gold); font-size: .78rem; letter-spacing: .2em; text-transform: uppercase; font-weight: 600; }
+
+  /* ---------- Business ---------- */
+  #business { background: var(--black-2); border-block: 1px solid var(--line); }
+  .tabs {
+    display: flex; justify-content: center; flex-wrap: wrap; gap: 0;
+    border: 1px solid var(--line); width: fit-content; max-width: 100%; margin: 0 auto 56px;
+  }
+  .tab {
+    background: transparent; border: 0; color: var(--muted); cursor: pointer;
+    padding: 14px 24px; font: 500 .8rem "Inter"; letter-spacing: .16em; text-transform: uppercase;
+    border-right: 1px solid var(--line); transition: all .2s;
+  }
+  .tab:last-child { border-right: 0; }
+  .tab:hover { color: var(--white); }
+  .tab[aria-selected="true"] { background: var(--gold-grad); color: var(--black); font-weight: 700; }
+  .panel { display: none; animation: fade .4s ease; }
+  .panel.active { display: block; }
+  @keyframes fade { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+  .book-feature {
+    display: grid; grid-template-columns: 380px 1fr; gap: 70px; align-items: center;
+    max-width: 1000px; margin: 0 auto;
+  }
+  .book-wrap { perspective: 1400px; display: flex; justify-content: center; }
+  .book {
+    width: 290px; aspect-ratio: 2 / 3; position: relative; transform: rotateY(-22deg);
+    transform-style: preserve-3d; transition: transform .6s ease;
+    box-shadow: 30px 30px 60px rgba(0,0,0,.7);
+  }
+  .book:hover { transform: rotateY(-6deg); }
+  .book::before {
+    content: ""; position: absolute; top: 0; left: -22px; width: 22px; height: 100%;
+    background: linear-gradient(90deg, #5c4610, #9c7c1e); transform: rotateY(-90deg); transform-origin: right;
+  }
+  .cover {
+    position: absolute; inset: 0; background: #050505;
+    border: 1px solid var(--gold-dark); padding: 28px 24px;
+    display: flex; flex-direction: column; justify-content: space-between; align-items: center; text-align: center;
+    background-image:
+      radial-gradient(circle at 50% 42%, rgba(212,175,55,.22), transparent 60%),
+      linear-gradient(160deg, #111 0%, #000 100%);
+  }
+  .cover::before { content: ""; position: absolute; inset: 10px; border: 1px solid rgba(212,175,55,.5); pointer-events: none; }
+  .cover-top { font-size: .6rem; letter-spacing: .4em; color: var(--gold); text-transform: uppercase; }
+  .cover-icon { width: 92px; height: 92px; }
+  .cover-title { font-family: "Playfair Display", serif; font-weight: 900; line-height: .95; }
+  .cover-title .t1 { display: block; font-size: 2.6rem; color: var(--white); letter-spacing: .06em; }
+  .cover-title .t2 { display: block; font-size: 2.9rem; letter-spacing: .06em; }
+  .cover-rule { width: 50%; height: 1px; background: var(--gold); margin: 12px auto; }
+  .cover-sub { font-size: .62rem; letter-spacing: .25em; color: var(--muted); text-transform: uppercase; }
+  .cover-brand { font-size: .62rem; letter-spacing: .4em; color: var(--gold); text-transform: uppercase; }
+
+  .book-info .tag {
+    display: inline-block; padding: 6px 14px; border: 1px solid var(--gold); color: var(--gold);
+    font-size: .7rem; letter-spacing: .25em; text-transform: uppercase; margin-bottom: 20px;
+  }
+  .book-info h3 { font-family: "Playfair Display", serif; font-size: clamp(2.4rem, 5vw, 3.6rem); line-height: 1.05; margin-bottom: 18px; }
+  .book-info p { color: var(--muted); margin-bottom: 18px; }
+  .book-points { list-style: none; margin: 26px 0 34px; display: grid; gap: 12px; }
+  .book-points li { display: flex; gap: 14px; align-items: flex-start; }
+  .book-points li::before { content: ""; flex: none; width: 8px; height: 8px; margin-top: 9px; background: var(--gold); transform: rotate(45deg); }
+  .formats { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 30px; }
+  .formats span { font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; padding: 8px 14px; background: var(--black-3); border: 1px solid #2a2a2a; }
+
+  .soon {
+    max-width: 720px; margin: 0 auto; text-align: center; padding: 70px 30px;
+    border: 1px dashed var(--line); background: var(--black);
+  }
+  .soon h3 { font-family: "Playfair Display", serif; font-size: 2.2rem; margin: 14px 0; }
+  .soon p { color: var(--muted); margin-bottom: 28px; }
+
+  /* ---------- Feature rows (Health / Clothing / Entertainment) ---------- */
+  .feature { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center; }
+  .feature.reverse .feature-art { order: 2; }
+  .feature-art {
+    aspect-ratio: 4 / 3; border: 1px solid var(--line); position: relative; overflow: hidden;
+    background: radial-gradient(circle at 30% 30%, rgba(212,175,55,.25), transparent 60%), var(--black-2);
+    display: grid; place-items: center;
+  }
+  .feature-art .big {
+    font-family: "Playfair Display", serif; font-weight: 900; font-size: clamp(4rem, 12vw, 9rem);
+    color: transparent; -webkit-text-stroke: 1.5px var(--gold); opacity: .9; letter-spacing: .04em;
+  }
+  .feature-art::after { content: ""; position: absolute; inset: 16px; border: 1px solid rgba(212,175,55,.3); }
+  .feature h2 { font-family: "Playfair Display", serif; font-size: clamp(2.2rem, 5vw, 3.2rem); line-height: 1.1; margin: 14px 0 20px; }
+  .feature p { color: var(--muted); margin-bottom: 30px; }
+  .chips { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 34px; }
+  .chips span { padding: 8px 16px; border: 1px solid var(--line); font-size: .8rem; color: var(--white); }
+
+  /* ---------- Newsletter ---------- */
+  .newsletter { background: var(--gold-grad); color: var(--black); text-align: center; padding: 90px 0; }
+  .newsletter h2 { font-family: "Playfair Display", serif; font-size: clamp(2rem, 5vw, 3.2rem); margin-bottom: 12px; }
+  .newsletter p { margin-bottom: 34px; font-weight: 500; }
+  .nl-form { display: flex; max-width: 520px; margin: 0 auto; border: 2px solid var(--black); }
+  .nl-form input { flex: 1; min-width: 0; padding: 16px 20px; border: 0; background: rgba(255,255,255,.9); font: 400 1rem "Inter"; outline: none; }
+  .nl-form button { padding: 0 28px; background: var(--black); color: var(--gold); border: 0; font: 600 .8rem "Inter"; letter-spacing: .18em; text-transform: uppercase; cursor: pointer; }
+
+  /* ---------- Footer ---------- */
+  footer { padding: 70px 0 30px; border-top: 1px solid var(--line); }
+  .foot-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 50px; }
+  .foot-grid h4 { color: var(--gold); font-size: .75rem; letter-spacing: .3em; text-transform: uppercase; margin-bottom: 18px; }
+  .foot-grid ul { list-style: none; display: grid; gap: 10px; }
+  .foot-grid a { color: var(--muted); font-size: .92rem; transition: color .2s; }
+  .foot-grid a:hover { color: var(--gold); }
+  .foot-grid p { color: var(--muted); font-size: .92rem; margin-top: 18px; max-width: 300px; }
+  .foot-bottom { border-top: 1px solid #222; padding-top: 26px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; color: #777; font-size: .82rem; }
+
+  .reveal { opacity: 0; transform: translateY(30px); transition: all .8s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 1000px) {
+    .pillars { grid-template-columns: repeat(2, 1fr); }
+    .book-feature, .feature { grid-template-columns: 1fr; gap: 50px; }
+    .feature.reverse .feature-art { order: 0; }
+    .foot-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 860px) {
+    .burger { display: block; }
+    .nav-cta { display: none; }
+    .menu {
+      position: fixed; top: 76px; left: 0; right: 0; flex-direction: column; align-items: stretch;
+      background: var(--black); border-bottom: 1px solid var(--line); padding: 12px 16px 24px; gap: 0;
+      max-height: calc(100vh - 76px); overflow-y: auto;
+      transform: translateY(-120%); transition: transform .3s; z-index: -1;
+    }
+    .menu.open { transform: none; }
+    .menu > li > a, .menu > li > button { width: 100%; justify-content: space-between; padding: 16px 4px; border-bottom: 1px solid #1f1f1f; }
+    .dropdown {
+      position: static; transform: none; opacity: 1; visibility: visible; display: none;
+      box-shadow: none; border: 0; background: transparent; padding: 0 0 8px 12px;
+    }
+    .has-dropdown:hover .dropdown, .has-dropdown:focus-within .dropdown { transform: none; }
+    .has-dropdown.open .dropdown { display: block; transform: none; }
+  }
+  @media (max-width: 560px) {
+    section.block { padding: 80px 0; }
+    .pillars { grid-template-columns: 1fr; }
+    .tab { flex: 1 1 50%; border-bottom: 1px solid var(--line); padding: 12px 10px; }
+    .book { width: 230px; }
+    .cover-title .t1 { font-size: 2rem; } .cover-title .t2 { font-size: 2.2rem; }
+    .foot-grid { grid-template-columns: 1fr; }
+    .nl-form { flex-direction: column; }
+    .nl-form button { padding: 16px; }
+  }
+
+  /* ---------- v2 additions ---------- */
+  .pillars { display: flex; flex-wrap: wrap; }
+  .pillar { padding: 40px 26px; flex: 1 1 200px; }
+  .pillar h3 { font-size: 1.5rem; }
+  .menu > li > a, .menu > li > button { padding: 10px 13px; font-size: .78rem; }
+  .dropdown { min-width: 220px; }
+  section.alt { background: var(--black-2); border-block: 1px solid var(--line); }
+  .tabs { margin-bottom: 50px; border: 0; gap: 10px; max-width: 980px; }
+  .tab { padding: 12px 20px; border: 1px solid var(--line) !important; }
+  .tab:hover { border-color: var(--gold) !important; }
+  @media (max-width: 560px) { .tab { flex: 0 1 auto; padding: 10px 14px; font-size: .72rem; } }
+  .panel-card {
+    display: grid; grid-template-columns: 1fr 1.3fr; gap: 0; max-width: 980px; margin: 0 auto;
+    border: 1px solid var(--line); background: var(--black);
+  }
+  section.alt .panel-card { background: var(--black); }
+  .panel-art {
+    min-height: 300px; display: grid; place-items: center; position: relative; overflow: hidden;
+    background: radial-gradient(circle at 30% 30%, rgba(212,175,55,.25), transparent 60%), var(--black-3);
+    border-right: 1px solid var(--line);
+  }
+  .panel-art::after { content: ""; position: absolute; inset: 14px; border: 1px solid rgba(212,175,55,.3); }
+  .panel-art span {
+    font-family: "Playfair Display", serif; font-weight: 900; font-size: clamp(3rem, 8vw, 5.5rem);
+    color: transparent; -webkit-text-stroke: 1.5px var(--gold); text-align: center; line-height: 1; padding: 0 20px;
+  }
+  .panel-body { padding: 50px 46px; display: flex; flex-direction: column; justify-content: center; }
+  .panel-body h3 { font-family: "Playfair Display", serif; font-size: clamp(1.9rem, 4vw, 2.6rem); line-height: 1.1; margin: 12px 0 16px; }
+  .panel-body p { color: var(--muted); margin-bottom: 26px; }
+  .panel-body .status { display: inline-block; width: fit-content; font-size: .68rem; letter-spacing: .25em; text-transform: uppercase; color: var(--gold); border: 1px solid var(--line); padding: 5px 12px; margin-bottom: 22px; }
+  .panel-body .btn { width: fit-content; }
+  .brand-name { font-size: clamp(2rem, 5vw, 3rem) !important; letter-spacing: .03em; }
+  @media (max-width: 1100px) { .menu > li > a, .menu > li > button { padding: 10px 9px; letter-spacing: .1em; } }
+  @media (max-width: 860px) {
+    .panel-card { grid-template-columns: 1fr; }
+    .panel-art { min-height: 200px; border-right: 0; border-bottom: 1px solid var(--line); }
+    .panel-body { padding: 36px 26px; }
+  }
+  /* ---------- Brand kit ---------- */
+  .logo-img { height: 48px; width: auto; filter: drop-shadow(0 0 8px rgba(255,180,40,.35)); }
+  .logo-word {
+    font-family: "Montserrat", sans-serif; font-weight: 600; font-size: .78rem; line-height: 1.25;
+    letter-spacing: .32em; background: var(--gold-grad); -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .panel-art img { width: 70%; max-width: 280px; height: auto; position: relative; z-index: 1; }
+  .logo-img, .panel-art img, .foot-logo img { mix-blend-mode: screen; }
+  .cover-img { width: 100%; height: 100%; object-fit: cover; display: block; border: 1px solid rgba(212,175,55,.35); }
+  .book-sub { font-family: "Playfair Display", serif; font-style: italic; font-size: 1.25rem; color: var(--white) !important; margin-bottom: 10px !important; }
+  .book-author { font-size: .9rem; letter-spacing: .04em; }
+  .book-author strong { color: var(--white); }
+  .book-points strong { color: var(--gold); font-weight: 600; }
+  .bm-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin: 22px 0 6px; }
+  .bm-cols .book-points { margin: 10px 0 0; gap: 9px; font-size: .92rem; }
+  .bm-h { font-size: .72rem; letter-spacing: .24em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+  .bm-quote { font-family: "Playfair Display", serif; font-style: italic; color: var(--white) !important; font-size: 1.1rem; border-left: 2px solid var(--gold); padding-left: 16px; margin: 20px 0 22px !important; }
+  .buy-row { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+  .price { font-family: "Playfair Display", serif; font-weight: 700; font-size: 2.6rem; line-height: 1; background: var(--gold-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .buy-note { font-size: .82rem; margin-top: 14px !important; }
+  @media (max-width: 560px) { .bm-cols { grid-template-columns: 1fr; } }
+  .foot-logo img { width: 190px; height: auto; display: block; }
+  .hero { min-height: 0; flex-direction: column; align-items: stretch; }
+  .hero-banner { position: relative; z-index: 1; background: #000; line-height: 0; }
+  .hero-banner img { width: 100%; height: auto; display: block; max-height: 78vh; object-fit: cover; }
+  .hero-banner::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 30%;
+    background: linear-gradient(transparent, var(--black)); pointer-events: none;
+  }
+  .hero-inner { padding: 50px 0 90px; text-align: center; }
+  .hero-inner p { margin-inline: auto; }
+  .hero-actions, .hero-pillars { justify-content: center; }
+  .hero h1 { font-size: clamp(2.6rem, 6.5vw, 5rem); margin: 18px 0 22px; }
+  @media (max-width: 640px) {
+    .hero-banner { padding: 24px 0 0; }
+    .hero-banner img { width: min(340px, 85%); margin: 0 auto; }
+    .hero-banner::after { display: none; }
+    .logo-word { font-size: .68rem; letter-spacing: .26em; }
+    .logo-img { height: 40px; }
+  }
+  /* ---------- Charity dashboard ---------- */
+  .charity { max-width: 1100px; margin: 0 auto; display: grid; gap: 22px; }
+  .sample-note { border: 1px dashed var(--gold); color: var(--gold-light); background: rgba(212,175,55,.06); padding: 12px 18px; font-size: .9rem; }
+  .ch-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: 6px; }
+  .ch-head h3 { font-family: "Playfair Display", serif; font-size: clamp(1.9rem, 4vw, 2.6rem); line-height: 1.1; margin: 10px 0 8px; }
+  .ch-head p { color: var(--muted); max-width: 620px; }
+  .stat-row { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 2px; background: var(--line); border: 1px solid var(--line); }
+  .stat { background: var(--black); padding: 24px 22px; display: flex; flex-direction: column; gap: 6px; }
+  .hero-stat { background: radial-gradient(circle at 20% 0%, rgba(212,175,55,.16), transparent 70%), var(--black); }
+  .stat-label { font-size: .68rem; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
+  .stat-value { font-family: "Playfair Display", serif; font-weight: 700; font-size: 2.1rem; line-height: 1.1; color: var(--white); font-variant-numeric: tabular-nums; }
+  .hero-stat .stat-value { font-size: 2.8rem; }
+  .stat-value.small { font-size: 1.8rem; }
+  .stat-foot { font-size: .82rem; color: var(--muted); }
+  .ch-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 22px; }
+  .ch-card { background: var(--black); border: 1px solid var(--line); padding: 24px; min-width: 0; }
+  .ch-card-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+  .ch-card h4 { font-family: "Playfair Display", serif; font-size: 1.3rem; font-weight: 700; }
+  .muted-sm { font-size: .78rem; color: var(--muted); }
+  .muted { color: var(--muted); }
+  .gold { color: var(--gold); }
+  .chart { position: relative; }
+  .chart svg { width: 100%; height: auto; display: block; overflow: visible; }
+  .chart .grid { stroke: #2a2a2a; stroke-width: 1; }
+  .chart .grid.base { stroke: #555; }
+  .chart .ax { fill: #8d8d8d; font: 500 11px "Inter", sans-serif; }
+  .chart .vl { fill: var(--white); font: 600 12px "Inter", sans-serif; }
+  .chart .b { fill: #b8962c; transition: opacity .15s; }
+  .chart .b.last { fill: var(--gold); }
+  .chart .b.dim { opacity: .35; }
+  .chart .hit { fill: transparent; cursor: pointer; outline: none; }
+  .tip { position: absolute; transform: translate(-50%, -100%); background: #222; border: 1px solid var(--gold); padding: 6px 10px; pointer-events: none; white-space: nowrap; display: flex; flex-direction: column; font-size: .75rem; color: var(--muted); }
+  .tip strong { color: var(--white); font-size: .95rem; }
+  .tip[hidden] { display: none; }
+  .tbl { margin-top: 12px; font-size: .85rem; color: var(--muted); }
+  .tbl summary { cursor: pointer; color: var(--gold); font-size: .75rem; letter-spacing: .15em; text-transform: uppercase; }
+  .tbl table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+  .tbl th, .tbl td { text-align: left; padding: 6px 4px; border-bottom: 1px solid #222; }
+  .tbl td:last-child, .tbl th:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+  .alloc { list-style: none; display: grid; gap: 16px; margin-bottom: 24px; }
+  .alloc-top { display: flex; justify-content: space-between; gap: 12px; font-size: .92rem; margin-bottom: 6px; }
+  .alloc-top strong { color: var(--white); font-variant-numeric: tabular-nums; }
+  .bar { height: 8px; background: #262626; border-radius: 4px; overflow: hidden; margin-bottom: 4px; }
+  .bar i { display: block; height: 100%; background: var(--gold); border-radius: 4px; }
+  .goal { border-top: 1px solid #262626; padding-top: 18px; }
+  .goal-bar { height: 12px; border-radius: 6px; }
+  .goal-bar i { background: var(--gold-grad); border-radius: 6px; }
+  .cal-nav { display: flex; align-items: center; gap: 12px; }
+  .cal-nav span { min-width: 150px; text-align: center; font-weight: 600; letter-spacing: .06em; }
+  .cal-nav button { width: 36px; height: 36px; border: 1px solid var(--line); background: transparent; color: var(--gold); font-size: 1.3rem; cursor: pointer; }
+  .cal-nav button:hover { background: var(--gold); color: var(--black); }
+  .cal-wrap { display: grid; grid-template-columns: 1.2fr 1fr; gap: 30px; align-items: start; }
+  .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+  .cal-dow span { text-align: center; font-size: .68rem; letter-spacing: .15em; text-transform: uppercase; color: #8d8d8d; padding-bottom: 6px; }
+  .cal-cell { height: 54px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; background: #111; border: 1px solid #1f1f1f; color: #cfcfcf; font: 500 .9rem "Inter"; position: relative; }
+  .cal-cell.empty { background: transparent; border-color: transparent; }
+  .cal-cell.today { border-color: #777; }
+  button.cal-cell { cursor: pointer; border-color: var(--gold); color: var(--white); background: rgba(212,175,55,.12); }
+  button.cal-cell i { width: 6px; height: 6px; background: var(--gold); transform: rotate(45deg); }
+  button.cal-cell.past { border-color: #5c4a18; background: rgba(212,175,55,.05); color: #bdbdbd; }
+  button.cal-cell.past i { background: #8a7130; }
+  button.cal-cell.sel, button.cal-cell:hover { background: var(--gold-grad); color: var(--black); }
+  button.cal-cell.sel i, button.cal-cell:hover i { background: var(--black); }
+  .cal-detail { border-left: 1px solid var(--line); padding-left: 30px; }
+  .cal-detail h5 { font-family: "Playfair Display", serif; font-size: 1.6rem; line-height: 1.15; margin: 12px 0 14px; }
+  .cal-detail p { margin: 14px 0 20px; }
+  .meta { list-style: none; display: grid; gap: 8px; font-size: .9rem; }
+  .meta li { display: grid; grid-template-columns: 90px 1fr; gap: 10px; }
+  .meta b { font-weight: 500; font-size: .7rem; letter-spacing: .18em; text-transform: uppercase; color: #8d8d8d; padding-top: 3px; }
+  .status-pill { display: inline-block; font-size: .7rem; letter-spacing: .18em; text-transform: uppercase; padding: 5px 12px; border: 1px solid; }
+  .status-pill.soon { color: var(--gold); border-color: var(--gold); }
+  .status-pill.done { color: #bdbdbd; border-color: #555; }
+  @media (max-width: 900px) {
+    .stat-row { grid-template-columns: 1fr 1fr; }
+    .ch-grid, .cal-wrap { grid-template-columns: 1fr; }
+    .cal-detail { border-left: 0; border-top: 1px solid var(--line); padding: 24px 0 0; }
+  }
+  @media (max-width: 480px) {
+    .stat-row { grid-template-columns: 1fr; }
+    .ch-card { padding: 18px 14px; }
+    .cal-nav span { min-width: 120px; font-size: .9rem; }
+    .cal-cell { font-size: .8rem; height: 42px; }
+  }
+  /* ---------- Request Access (futuristic) ---------- */
+  .access { position: relative; overflow: hidden; padding: 120px 0; background: radial-gradient(ellipse at 50% 120%, rgba(212,175,55,.16), transparent 60%), #050505; border-top: 1px solid var(--line); scroll-margin-top: 76px; }
+  .access-bg { position: absolute; inset: 0; pointer-events: none; }
+  .access-bg::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(212,175,55,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(212,175,55,.08) 1px, transparent 1px); background-size: 48px 48px; transform: perspective(700px) rotateX(60deg) translateY(30%); transform-origin: bottom; mask-image: linear-gradient(transparent, #000 70%); }
+  .orb { position: absolute; border-radius: 50%; filter: blur(70px); opacity: .5; animation: drift 14s ease-in-out infinite alternate; }
+  .o1 { width: 360px; height: 360px; background: #d4af37; top: -120px; left: -80px; opacity: .22; }
+  .o2 { width: 300px; height: 300px; background: #f1d67a; bottom: -140px; right: -60px; opacity: .14; animation-delay: -6s; }
+  .scan { position: absolute; left: 0; right: 0; height: 1px; top: 0; background: linear-gradient(90deg, transparent, rgba(241,214,122,.6), transparent); animation: scan 6s linear infinite; }
+  @keyframes drift { to { transform: translate(60px, 40px) scale(1.1); } }
+  @keyframes scan { from { top: 0; } to { top: 100%; } }
+  .access-inner { position: relative; display: grid; grid-template-columns: 1fr 460px; gap: 70px; align-items: center; }
+  .access-copy h2 { font-family: "Playfair Display", serif; font-size: clamp(2.6rem, 6vw, 4.2rem); line-height: 1.02; margin: 14px 0 18px; }
+  .access-copy p { color: var(--muted); max-width: 480px; font-size: 1.05rem; }
+  .access-perks { list-style: none; margin-top: 28px; display: grid; gap: 12px; }
+  .access-perks li { display: flex; gap: 12px; align-items: center; color: var(--white); font-size: .95rem; }
+  .access-perks li::before { content: ""; width: 18px; height: 1px; background: var(--gold); box-shadow: 0 0 8px var(--gold); }
+
+  .access-card { position: relative; border-radius: 22px; padding: 1px; background: conic-gradient(from var(--ang, 0deg), rgba(212,175,55,.05), #f1d67a, rgba(212,175,55,.05) 30%, rgba(212,175,55,.05) 60%, #d4af37, rgba(212,175,55,.05)); animation: spin 6s linear infinite; box-shadow: 0 30px 80px rgba(0,0,0,.6), 0 0 60px rgba(212,175,55,.08); }
+  @property --ang { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+  @keyframes spin { to { --ang: 360deg; } }
+  .access-form, .af-success { position: relative; border-radius: 21px; padding: 34px 32px 26px; background: linear-gradient(160deg, rgba(28,28,28,.92), rgba(10,10,10,.96)); backdrop-filter: blur(18px); }
+  .af-head { display: flex; align-items: center; gap: 12px; margin-bottom: 26px; font: 600 .72rem "Montserrat", sans-serif; letter-spacing: .32em; text-transform: uppercase; color: var(--gold-light); }
+  .af-head img { height: 30px; width: auto; mix-blend-mode: screen; }
+  .af-dot { margin-left: auto; width: 8px; height: 8px; border-radius: 50%; background: #3ddc84; box-shadow: 0 0 10px #3ddc84; animation: pulse 2s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity: .35; } }
+
+  .af-field { position: relative; display: block; margin-bottom: 16px; }
+  .af-field input { width: 100%; height: 58px; padding: 22px 18px 8px; border-radius: 14px; border: 1px solid rgba(255,255,255,.09); background: rgba(255,255,255,.035); color: var(--white); font: 400 1rem "Inter", sans-serif; outline: none; transition: border-color .25s, box-shadow .25s, background .25s; }
+  .af-field input:hover { border-color: rgba(212,175,55,.35); }
+  .af-field input:focus { border-color: var(--gold); background: rgba(212,175,55,.05); box-shadow: 0 0 0 4px rgba(212,175,55,.12), 0 0 24px rgba(212,175,55,.15); }
+  .af-field span { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); color: #8d8d8d; font-size: .95rem; pointer-events: none; transition: all .2s ease; }
+  .af-field span em { font-style: normal; opacity: .6; font-size: .85em; }
+  .af-field input:focus + span, .af-field input:not(:placeholder-shown) + span { top: 15px; transform: none; font-size: .66rem; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); }
+  .af-field.bad input { border-color: #ff6b6b; box-shadow: 0 0 0 4px rgba(255,107,107,.12); }
+  .af-trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+
+  .af-btn { position: relative; overflow: hidden; width: 100%; height: 58px; margin-top: 8px; border: 0; border-radius: 14px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 12px; background: var(--gold-grad); color: #0a0a0a; font: 700 .82rem "Montserrat", sans-serif; letter-spacing: .24em; text-transform: uppercase; box-shadow: 0 10px 30px rgba(212,175,55,.25); transition: transform .2s, box-shadow .2s; }
+  .af-btn::after { content: ""; position: absolute; top: 0; left: -60%; width: 40%; height: 100%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.55), transparent); transform: skewX(-20deg); animation: shine 3.5s ease-in-out infinite; }
+  @keyframes shine { 0%, 60% { left: -60%; } 100% { left: 130%; } }
+  .af-btn:hover { transform: translateY(-2px); box-shadow: 0 16px 40px rgba(212,175,55,.35); }
+  .af-btn:hover .af-arrow { transform: translateX(4px); }
+  .af-arrow { font-size: 1.1rem; transition: transform .2s; }
+  .af-btn[disabled] { opacity: .7; cursor: wait; }
+  .af-btn[disabled] .af-arrow { animation: spinr 1s linear infinite; }
+  @keyframes spinr { to { transform: rotate(360deg); } }
+  .af-msg { min-height: 1.2em; margin-top: 12px; font-size: .85rem; color: #ff8a8a; text-align: center; }
+  .af-fine { font-size: .74rem; color: #6f6f6f; text-align: center; letter-spacing: .04em; }
+
+  .af-success { text-align: center; padding: 56px 32px; animation: pop .5s ease; }
+  .af-success h3 { font-family: "Playfair Display", serif; font-size: 2rem; margin: 18px 0 10px; }
+  .af-success p { color: var(--muted); }
+  .af-check svg { width: 74px; height: 74px; fill: none; stroke: var(--gold); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 12px rgba(212,175,55,.5)); }
+  .af-check circle { stroke-dasharray: 151; stroke-dashoffset: 151; animation: draw .8s ease forwards; }
+  .af-check path { stroke-dasharray: 40; stroke-dashoffset: 40; animation: draw .5s .6s ease forwards; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes pop { from { opacity: 0; transform: scale(.96); } }
+  @media (prefers-reduced-motion: reduce) { .orb, .scan, .access-card, .af-btn::after, .af-dot { animation: none; } }
+  @media (max-width: 900px) { .access-inner { grid-template-columns: 1fr; gap: 44px; } .access { padding: 90px 0; } }
+  @media (max-width: 480px) { .access-form, .af-success { padding: 28px 20px 22px; } }
+  /* ---------- Barber Money on the home page (moving book) ---------- */
+  .bm-home { position: relative; z-index: 1; padding: 30px 0 70px; scroll-margin-top: 76px; }
+  .bm-eyebrow { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 40px; font: 600 .75rem "Montserrat", sans-serif; letter-spacing: .35em; text-transform: uppercase; color: var(--gold-light); }
+  .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 12px var(--gold); animation: pulse 2s ease-in-out infinite; }
+  .bm-home .book-wrap { position: relative; }
+  .bm-home .book-wrap::after { content: ""; position: absolute; left: 50%; bottom: -34px; width: 70%; height: 26px; transform: translateX(-50%); background: radial-gradient(ellipse, rgba(212,175,55,.45), transparent 70%); filter: blur(6px); animation: glow 6s ease-in-out infinite; }
+  .bm-home .book { animation: bookFloat 6s ease-in-out infinite; overflow: visible; }
+  .bm-home .book:hover { animation-play-state: paused; }
+  .bm-home .book .cover-img { position: relative; }
+  .bm-home .book::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(110deg, transparent 35%, rgba(255,255,255,.28) 50%, transparent 65%); background-size: 250% 100%; animation: coverShine 5s ease-in-out infinite; mix-blend-mode: screen; }
+  @keyframes bookFloat {
+    0%   { transform: rotateY(-26deg) rotateX(4deg) translateY(0); }
+    50%  { transform: rotateY(-8deg) rotateX(-2deg) translateY(-16px); }
+    100% { transform: rotateY(-26deg) rotateX(4deg) translateY(0); }
+  }
+  @keyframes coverShine { 0%, 55% { background-position: 150% 0; } 100% { background-position: -100% 0; } }
+  @keyframes glow { 50% { opacity: .55; transform: translateX(-50%) scaleX(.85); } }
+  @media (prefers-reduced-motion: reduce) { .bm-home .book, .bm-home .book::after, .bm-home .book-wrap::after { animation: none; } }
+  .hero-inner { padding-top: 30px; }
+  .tabs[hidden] { display: none; }
+  @media (max-width: 860px) {
+    .menu { transform: translateY(calc(-100% - 90px)); visibility: hidden; transition: transform .3s, visibility 0s .3s; }
+    .menu.open { transform: none; visibility: visible; transition: transform .3s; }
+  }
+  /* ---------- Hard Copy Pre-Order card (under Buy Now) ---------- */
+  .preorder-card { max-width: 460px; margin-top: 34px; }
+  .preorder-card .access-form, .preorder-card .af-success { padding: 28px 26px 22px; }
+  .preorder-card .af-head { margin-bottom: 14px; }
+  .af-intro { color: var(--muted); font-size: .92rem; margin: 0 0 20px !important; }
+  .preorder-card .af-success h3 { font-size: 1.7rem; }
+  .book-info .preorder-card .af-fine { font-size: .74rem; color: #6f6f6f; margin: 0; }
+  .book-info .preorder-card .af-msg { font-size: .85rem; color: #ff8a8a; margin: 12px 0 4px; }
+  .book-info .preorder-card .af-success p { margin: 0; }
+  @media (max-width: 1000px) { .preorder-card { margin-inline: auto; } }
+  /* ---------- Accepted payments (very bottom) ---------- */
+  .pay-row { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 14px 22px; margin-top: 26px; padding-top: 22px; border-top: 1px solid #1c1c1c; }
+  .pay-lock { display: inline-flex; align-items: center; gap: 8px; font-size: .7rem; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); }
+  .pay-lock svg { width: 14px; height: 14px; fill: none; stroke: var(--gold); stroke-width: 2; }
+  .pay-cards { list-style: none; display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+  .pay-cards svg { width: 52px; height: 33px; display: block; border-radius: 6px; box-shadow: 0 0 0 1px rgba(212,175,55,.25), 0 4px 12px rgba(0,0,0,.4); transition: transform .2s; }
+  .pay-cards li:hover svg { transform: translateY(-2px); }
+  .pay-by { font-size: .74rem; color: #6f6f6f; }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="container nav" aria-label="Main">
+    <a href="#home" class="logo" aria-label="Access Lifestyle home">
+      <img class="logo-img" src="assets/al-mark-sm.png" alt="" width="56" height="45">
+      <div class="logo-word">ACCESS<br>LIFESTYLE</div>
+    </a>
+    <ul class="menu" id="menu"><!-- built from SITE data below --></ul>
+    <a href="#join" class="btn btn-gold nav-cta">Request Access</a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span></button>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="hero-banner">
+      <picture>
+        <source media="(max-width: 640px)" srcset="assets/al-logo.png">
+        <img src="assets/al-banner.webp" alt="Access Lifestyle" width="2000" height="667">
+      </picture>
+    </div>
+    <div class="bm-home" id="barber-money">
+      <div class="container">
+        <div class="bm-eyebrow"><span class="live-dot"></span>New Release</div>
+      <div class="book-feature">
+        <div class="book-wrap">
+          <div class="book">
+            <img class="cover-img" src="assets/barber-money-cover-alb.png" alt="Barber Money by Gloria &quot;Eastbay G&quot; Oliver — The mindset, the hustle and the game plan." width="691" height="1036">
+          </div>
+        </div>
+        <div class="book-info">
+          <span class="tag">E-Book + Workbook</span>
+          <h3>Barber <span class="gold-text">Money</span></h3>
+          <p class="book-sub">The mindset, the hustle and the game plan.</p>
+          <p class="book-author">Written by <strong>Gloria <span class="gold-text">&ldquo;Eastbay G&rdquo;</span> Oliver</strong> &middot; Access Lifestyle Brand</p>
+          <p>Barber school teaches you how to cut. It doesn&rsquo;t teach you how to get paid. <em>Barber Money</em> fills that gap &mdash; a straight-talk guide for new barbers who want to turn their clippers into a real business.</p>
+          <div class="bm-cols">
+            <div>
+              <h4 class="bm-h">Inside the Book</h4>
+              <ul class="book-points">
+                <li>Why your &ldquo;why&rdquo; matters, and how it shapes every dollar you make</li>
+                <li>Rule #1: always be sanitary</li>
+                <li>3 ways to build a clientele from scratch, including the Daily 50</li>
+                <li>Why stayin&rsquo; down at one shop pays off</li>
+                <li>How to respect the game: hygiene, appointments and integrity</li>
+              </ul>
+            </div>
+            <div>
+              <h4 class="bm-h">The 13-Week Workbook</h4>
+              <ul class="book-points">
+                <li>Set money goals and count the cuts it takes to hit them</li>
+                <li>Track costs, service menu and average ticket</li>
+                <li>Weekly plans to track your Daily 50, cuts, money, tips and new clients</li>
+                <li>13-week scoreboard and 12-month come-up tracker</li>
+              </ul>
+            </div>
+          </div>
+          <p class="bm-quote">&ldquo;Goals in your head are thoughts. Goals on paper are a plan.&rdquo;</p>
+          <div class="formats"><span>E-Book (PDF)</span><span>Workbook (PDF)</span><span>Instant Download</span></div>
+          <div class="buy-row">
+            <span class="price">$40</span>
+            <a href="https://payhip.com/b/WNlfu" class="btn btn-gold payhip-buy-button" data-theme="none" data-product="WNlfu">Buy Now</a>
+          </div>
+          <p class="buy-note">Secure checkout by Payhip. Your download link arrives by email right after purchase.</p>
+          <div class="access-card preorder-card">
+            <form class="access-form" novalidate
+                  action="https://assets.mailerlite.com/jsonp/2826461/forms/205204024313513907/subscribe" method="post">
+              <div class="af-head">
+                <img src="assets/al-mark-sm.png" alt="" width="40" height="32">
+                <span>Hard Copy Pre-Order</span>
+                <i class="af-dot" aria-hidden="true"></i>
+              </div>
+              <p class="af-intro">Want the physical book? Join the pre-order list and be first in line when hard copies of <em>Barber Money</em> drops.</p>
+
+              <label class="af-field">
+                <input type="text" name="fields[name]" placeholder=" " autocomplete="name" required>
+                <span>Full name</span>
+              </label>
+              <label class="af-field">
+                <input type="email" name="fields[email]" placeholder=" " autocomplete="email" required>
+                <span>Email address</span>
+              </label>
+              <label class="af-field">
+                <input type="tel" name="fields[phone]" placeholder=" " autocomplete="tel" inputmode="tel" required>
+                <span>Phone number</span>
+              </label>
+
+              <input class="af-trap" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+              <input type="hidden" name="ml-submit" value="1">
+              <input type="hidden" name="anticsrf" value="true">
+
+              <button type="submit" class="af-btn" data-label="Pre-Order Hard Copy"><span class="af-label">Pre-Order Hard Copy</span><span class="af-arrow" aria-hidden="true">&rarr;</span></button>
+              <p class="af-msg" role="status" aria-live="polite"></p>
+              <p class="af-fine">No payment now. We&rsquo;ll email you when hard copies are ready.</p>
+            </form>
+
+            <div class="af-success" hidden>
+              <div class="af-check" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg></div>
+              <h3>You&rsquo;re on the list.</h3>
+              <p>Check your email and tap <strong>confirm</strong> to lock in your spot.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      </div>
+    </div>
+    <div class="container hero-inner">
+      <div class="eyebrow">accesslifestyle.io</div>
+      <h1>Live With <span class="gold-text">Access.</span></h1>
+      <p>A lifestyle brand for the people, by the people.</p>
+      <div class="hero-actions">
+        <a href="#clothing" class="btn btn-gold">Shop the Drop</a>
+        <a href="#join" class="btn btn-outline">Request Access</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
+
+  <div id="sections"><!-- built from SITE data below --></div>
+
+  <section class="access" id="join">
+    <div class="access-bg" aria-hidden="true"><span class="orb o1"></span><span class="orb o2"></span><span class="scan"></span></div>
+    <div class="container access-inner">
+      <div class="access-copy">
+        <div class="eyebrow">Members First</div>
+        <h2>Request <span class="gold-text">Access.</span></h2>
+        <p>Be first in line for new books, apparel drops, events and community outings. No spam &mdash; just access.</p>
+        <ul class="access-perks">
+          <li>Early access to new releases</li>
+          <li>Invites to events &amp; charity outings</li>
+          <li>Members-only offers</li>
+        </ul>
+      </div>
+
+      <div class="access-card">
+        <form id="access-form" class="access-form" novalidate
+              action="https://assets.mailerlite.com/jsonp/2826461/forms/205198951539803387/subscribe" method="post">
+          <div class="af-head">
+            <img src="assets/al-mark-sm.png" alt="" width="40" height="32">
+            <span>Access Pass</span>
+            <i class="af-dot" aria-hidden="true"></i>
+          </div>
+
+          <label class="af-field">
+            <input type="text" name="fields[name]" placeholder=" " autocomplete="name" required>
+            <span>Full name</span>
+          </label>
+          <label class="af-field">
+            <input type="email" name="fields[email]" placeholder=" " autocomplete="email" required>
+            <span>Email address</span>
+          </label>
+          <label class="af-field">
+            <input type="tel" name="fields[phone]" placeholder=" " autocomplete="tel" inputmode="tel" required>
+            <span>Phone number</span>
+          </label>
+
+          <!-- bot trap: real people never see or fill this -->
+          <input class="af-trap" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <input type="hidden" name="ml-submit" value="1">
+          <input type="hidden" name="anticsrf" value="true">
+
+          <button type="submit" class="af-btn" data-label="Request Access"><span class="af-label">Request Access</span><span class="af-arrow" aria-hidden="true">&rarr;</span></button>
+          <p class="af-msg" role="status" aria-live="polite"></p>
+          <p class="af-fine">Check your inbox to confirm. Unsubscribe anytime.</p>
+        </form>
+
+        <div class="af-success" hidden>
+          <div class="af-check" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg></div>
+          <h3>Request received.</h3>
+          <p>Check your email and tap <strong>confirm</strong> to activate your access.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <a href="#home" class="foot-logo"><img src="assets/al-logo.png" alt="Access Lifestyle" width="200" height="175" loading="lazy"></a>
+        <p>A lifestyle brand for the people, by the people.</p>
+      </div>
+      <div><h4>Lifestyle</h4><ul id="foot-links"></ul></div>
+      <div><h4>Featured</h4><ul>
+        <li><a href="#barber-money">Barber Money</a></li>
+        <li><a href="#clothing">Access Lifestyle Clothing</a></li>
+        <li><a href="#join">Request Access</a></li>
+      </ul></div>
+      <div><h4>Connect</h4><ul><li><a href="https://www.instagram.com/accesslifestyle.io/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.tiktok.com/@accesslifestyle.io" target="_blank" rel="noopener">TikTok</a></li><li><a href="https://www.facebook.com/accesslifestyle.io" target="_blank" rel="noopener">Facebook</a></li><li><a href="#join">Contact</a></li></ul></div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="yr"></span> Access Lifestyle. All rights reserved.</span>
+      <span>accesslifestyle.io</span>
+    </div>
+    <div class="pay-row" aria-label="Accepted payment methods">
+      <span class="pay-lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Secure checkout</span>
+      <ul class="pay-cards">
+        <li title="Visa"><svg viewBox="0 0 60 38" role="img" aria-label="Visa"><rect width="60" height="38" rx="6" fill="#fff"/><text x="30" y="25" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="900" font-style="italic" fill="#1a1f71" letter-spacing=".5">VISA</text></svg></li>
+        <li title="Mastercard"><svg viewBox="0 0 60 38" role="img" aria-label="Mastercard"><rect width="60" height="38" rx="6" fill="#fff"/><circle cx="25" cy="19" r="10" fill="#eb001b"/><circle cx="35" cy="19" r="10" fill="#f79e1b"/><path d="M30 10.3a10 10 0 0 1 0 17.4a10 10 0 0 1 0-17.4z" fill="#ff5f00"/></svg></li>
+        <li title="American Express"><svg viewBox="0 0 60 38" role="img" aria-label="American Express"><rect width="60" height="38" rx="6" fill="#016fd0"/><text x="30" y="17" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="8.5" font-weight="900" fill="#fff" letter-spacing=".6">AMERICAN</text><text x="30" y="28" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="8.5" font-weight="900" fill="#fff" letter-spacing=".6">EXPRESS</text></svg></li>
+        <li title="Discover"><svg viewBox="0 0 60 38" role="img" aria-label="Discover"><rect width="60" height="38" rx="6" fill="#fff"/><text x="21" y="22.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="900" fill="#231f20">DISC</text><circle cx="34" cy="19.6" r="3.9" fill="#f48120"/><text x="45.5" y="22.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="900" fill="#231f20">VER</text></svg></li>
+      </ul>
+      <span class="pay-by">Payments processed by Payhip &amp; Stripe</span>
+    </div>
+  </div>
+</footer>
+
+
+<script src="https://payhip.com/payhip.js"></script>
+<script>
+/* =====================================================================
+   SITE MENU + CONTENT
+   Edit this list to add, rename or reorder menu tabs and dropdown items.
+   ===================================================================== */
+const SITE = [
+  {
+    id: "clothing", label: "Clothing", art: "AL",
+    headline: 'Access <span class="gold-text">Granted.</span>',
+    intro: "For the ones moving with purpose — made for the people, by the people.",
+    blurb: "Shop Access Lifestyle Clothing.",
+    items: [
+      { id: "access-lifestyle", label: "Access Lifestyle", brand: true, img: "assets/al-mark.png", title: "Access Lifestyle", text: "The signature Access Lifestyle collection. First drop coming soon.", cta: "Shop the Drop" }
+    ]
+  }
+];
+
+/* ---------------- Build the page from SITE ---------------- */
+const $ = s => document.querySelector(s);
+const pad = n => String(n).padStart(2, "0");
+
+// Menu
+$("#menu").innerHTML = `<li class="active"><a href="#home">Home</a></li>` + SITE.map(s => `
+  <li class="has-dropdown" data-sec="${s.id}">
+    <button type="button" aria-haspopup="true" aria-expanded="false">${s.label} <i class="caret"></i></button>
+    <ul class="dropdown" role="menu">
+      ${s.items.map(i => `<li><a href="#${s.id}-${i.id}" role="menuitem">${i.label}</a></li>`).join("")}
+    </ul>
+  </li>`).join("");
+
+// Hero labels, marquee, pillars, footer
+const words = ["For the People", "By the People", "Barber Money", "Access Lifestyle Clothing", "Request Access"];
+$("#marquee").innerHTML = [...words, ...words].map(w => `<span>${w}<em>✦</em></span>`).join("");
+$("#foot-links").innerHTML = SITE.map(s => `<li><a href="#${s.id}">${s.label}</a></li>`).join("");
+
+// Sections with tabs
+$("#sections").innerHTML = SITE.map((s, n) => `
+  <section class="block ${n % 2 === 0 ? "alt" : ""}" id="${s.id}">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="eyebrow">${pad(n + 1)} — ${s.label}</div>
+        <h2 class="serif">${s.headline}</h2>
+        <p>${s.intro}</p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="${s.label} categories"${s.items.length < 2 ? " hidden" : ""}>
+        ${s.items.map((i, k) => `<button class="tab" role="tab" id="t-${s.id}-${i.id}" aria-controls="p-${s.id}-${i.id}" aria-selected="${k === 0}" data-sec="${s.id}" data-tab="${i.id}">${i.label}</button>`).join("")}
+      </div>
+      ${s.items.map((i, k) => `
+        <div class="panel ${k === 0 ? "active" : ""}" role="tabpanel" id="p-${s.id}-${i.id}" aria-labelledby="t-${s.id}-${i.id}">
+          ${i.template ? $("#" + i.template).innerHTML : `
+          <div class="panel-card">
+            <div class="panel-art">${i.img ? `<img src="${i.img}" alt="" loading="lazy">` : `<span>${i.art || s.art}</span>`}</div>
+            <div class="panel-body">
+              <div class="eyebrow">${s.label} · ${i.label}</div>
+              <h3 class="${i.brand ? "brand-name" : ""}">${i.title}</h3>
+              <span class="status">Coming Soon</span>
+              <p>${i.text}</p>
+              <a href="#join" class="btn ${i.cta ? "btn-gold" : "btn-outline"}">${i.cta || "Notify Me"}</a>
+            </div>
+          </div>`}
+        </div>`).join("")}
+    </div>
+  </section>`).join("");
+
+/* ---------------- Charity dashboard ---------------- */
+(function renderCharity() {
+  const root = document.getElementById("charity-dash");
+  const C = window.CHARITY;
+  if (!root || !C) return;
+  const money = n => "$" + Math.round(n).toLocaleString("en-US");
+  const parse = d => { const [y, m, dd] = d.split("-").map(Number); return new Date(y, m - 1, dd || 1); };
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const fmtLong = d => d.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" });
+  const fmtShort = d => d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+  const outings = C.outings.map(o => ({ ...o, d: parse(o.date) })).sort((a, b) => a.d - b.d);
+  const upcoming = outings.filter(o => o.d >= today);
+  const next = upcoming[0];
+  const yr = today.getFullYear();
+  const raisedYear = C.monthly.filter(m => m.month.startsWith(String(yr))).reduce((t, m) => t + m.raised, 0);
+  const reserved = upcoming.filter(o => o.set_aside);
+  const reservedTotal = reserved.reduce((t, o) => t + o.set_aside, 0);
+  const goalPct = Math.min(100, Math.round(C.goal.raised / C.goal.amount * 100));
+
+  root.innerHTML = `
+    ${C.sample ? `<div class="sample-note" role="note"><strong>Sample figures.</strong> These numbers show the layout only and will be replaced with Access Lifestyle's real records.</div>` : ""}
+    <div class="ch-head">
+      <div>
+        <div class="eyebrow">Wellness · Charity / Donations</div>
+        <h3>Give Back <span class="gold-text">Transparently.</span></h3>
+        <p>Every dollar raised for the community, where it's held and where it's going. Updated ${fmtLong(parse(C.updated)).replace(/^\w+, /, "")}.</p>
+      </div>
+      <a href="#join" class="btn btn-gold">Donate</a>
+    </div>
+
+    <div class="stat-row">
+      <div class="stat hero-stat"><span class="stat-label">Charity Fund — Held Now</span><span class="stat-value gold-text">${money(C.balance)}</span><span class="stat-foot">Ready for upcoming outings</span></div>
+      <div class="stat"><span class="stat-label">Raised in ${yr}</span><span class="stat-value">${money(raisedYear)}</span><span class="stat-foot">From donations &amp; sales</span></div>
+      <div class="stat"><span class="stat-label">Given Out in ${yr}</span><span class="stat-value">${money(C.givenThisYear)}</span><span class="stat-foot">${outings.filter(o => o.given && o.d.getFullYear() === yr).length} outings completed</span></div>
+      <div class="stat"><span class="stat-label">Next Outing</span><span class="stat-value small">${next ? fmtShort(next.d) : "TBA"}</span><span class="stat-foot">${next ? next.title : "Check back soon"}</span></div>
+    </div>
+
+    <div class="ch-grid">
+      <div class="ch-card">
+        <div class="ch-card-head"><h4>Raised Each Month</h4><span class="muted-sm">USD</span></div>
+        <div class="chart" id="ch-chart"></div>
+        <details class="tbl"><summary>View as table</summary><table id="ch-table"><thead><tr><th>Month</th><th>Raised</th></tr></thead><tbody></tbody></table></details>
+      </div>
+      <div class="ch-card">
+        <div class="ch-card-head"><h4>Where the Fund Is Going</h4><span class="muted-sm">${money(reservedTotal)} set aside</span></div>
+        <ul class="alloc">
+          ${reserved.map(o => `<li><div class="alloc-top"><span>${o.title}</span><strong>${money(o.set_aside)}</strong></div>
+            <div class="bar"><i style="width:${reservedTotal ? o.set_aside / reservedTotal * 100 : 0}%"></i></div>
+            <span class="muted-sm">${fmtShort(o.d)}</span></li>`).join("")}
+        </ul>
+        <div class="goal">
+          <div class="alloc-top"><span>${C.goal.label}</span><strong>${goalPct}%</strong></div>
+          <div class="bar goal-bar" role="progressbar" aria-valuenow="${goalPct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${goalPct}%"></i></div>
+          <span class="muted-sm">${money(C.goal.raised)} of ${money(C.goal.amount)}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="ch-card cal-card">
+      <div class="ch-card-head">
+        <h4>Monthly Charity Outings</h4>
+        <div class="cal-nav">
+          <button type="button" id="cal-prev" aria-label="Previous month">‹</button>
+          <span id="cal-title" aria-live="polite"></span>
+          <button type="button" id="cal-next" aria-label="Next month">›</button>
+        </div>
+      </div>
+      <div class="cal-wrap">
+        <div>
+          <div class="cal-grid cal-dow">${["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].map(d => `<span>${d}</span>`).join("")}</div>
+          <div class="cal-grid" id="cal-days"></div>
+        </div>
+        <div id="cal-detail" class="cal-detail"></div>
+      </div>
+    </div>`;
+
+  /* --- Monthly bar chart (single series, hover tooltip) --- */
+  const chart = root.querySelector("#ch-chart");
+  const data = C.monthly.map(m => ({ label: parse(m.month).toLocaleDateString("en-US", { month: "short" }), full: parse(m.month).toLocaleDateString("en-US", { month: "long", year: "numeric" }), v: m.raised }));
+  const W = 560, H = 240, pl = 44, pr = 8, pt = 14, pb = 28;
+  const max = Math.max(...data.map(d => d.v));
+  const step = max > 2000 ? 1000 : 500;
+  const top = Math.ceil(max / step) * step;
+  const y = v => pt + (H - pt - pb) * (1 - v / top);
+  const bw = (W - pl - pr) / data.length;
+  const barW = Math.min(44, bw * 0.55);
+  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Money raised each month">`;
+  for (let v = 0; v <= top; v += step) {
+    svg += `<line x1="${pl}" x2="${W - pr}" y1="${y(v)}" y2="${y(v)}" class="grid${v === 0 ? " base" : ""}"/><text x="${pl - 8}" y="${y(v) + 4}" class="ax" text-anchor="end">${v >= 1000 ? "$" + v / 1000 + "k" : "$" + v}</text>`;
+  }
+  data.forEach((d, i) => {
+    const x = pl + bw * i + (bw - barW) / 2, yt = y(d.v), yb = y(0), r = Math.min(4, yb - yt);
+    const path = `M${x},${yb} V${yt + r} Q${x},${yt} ${x + r},${yt} H${x + barW - r} Q${x + barW},${yt} ${x + barW},${yt + r} V${yb} Z`;
+    const last = i === data.length - 1;
+    svg += `<path d="${path}" class="b${last ? " last" : ""}"/>`;
+    svg += `<rect x="${pl + bw * i}" y="${pt}" width="${bw}" height="${H - pt - pb}" class="hit" data-i="${i}" tabindex="0"/>`;
+    svg += `<text x="${x + barW / 2}" y="${H - 8}" class="ax" text-anchor="middle">${d.label}</text>`;
+    if (last) svg += `<text x="${x + barW / 2}" y="${yt - 6}" class="vl" text-anchor="middle">${money(d.v)}</text>`;
+  });
+  chart.innerHTML = svg + `</svg><div class="tip" hidden><strong></strong><span></span></div>`;
+  const tip = chart.querySelector(".tip");
+  const show = el => {
+    const d = data[+el.dataset.i];
+    tip.querySelector("strong").textContent = money(d.v);
+    tip.querySelector("span").textContent = d.full;
+    const r = el.getBoundingClientRect(), c = chart.getBoundingClientRect();
+    tip.style.left = (r.left - c.left + r.width / 2) + "px";
+    tip.style.top = (y(d.v) / H * c.height - 10) + "px";
+    tip.hidden = false;
+    chart.querySelectorAll(".b").forEach((b, k) => b.classList.toggle("dim", k !== +el.dataset.i));
+  };
+  const hide = () => { tip.hidden = true; chart.querySelectorAll(".b").forEach(b => b.classList.remove("dim")); };
+  chart.querySelectorAll(".hit").forEach(h => {
+    h.addEventListener("pointerenter", () => show(h)); h.addEventListener("focus", () => show(h));
+    h.addEventListener("pointerleave", hide); h.addEventListener("blur", hide);
+  });
+  const tb = root.querySelector("#ch-table tbody");
+  data.forEach(d => { const tr = tb.insertRow(); tr.insertCell().textContent = d.full; tr.insertCell().textContent = money(d.v); });
+
+  /* --- Outing calendar --- */
+  let view = next ? new Date(next.d.getFullYear(), next.d.getMonth(), 1) : new Date(today.getFullYear(), today.getMonth(), 1);
+  let selected = next || null;
+  const same = (a, b) => a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+  function detail(o) {
+    const box = root.querySelector("#cal-detail");
+    const inMonth = outings.filter(x => x.d.getFullYear() === view.getFullYear() && x.d.getMonth() === view.getMonth());
+    const o2 = o && inMonth.includes(o) ? o : inMonth[0];
+    if (!o2) { box.innerHTML = `<div class="eyebrow">No outing scheduled</div><p class="muted">This month's outing hasn't been announced yet. Join the list to hear first.</p><a href="#join" class="btn btn-outline">Notify Me</a>`; return; }
+    const past = o2.d < today;
+    box.innerHTML = `
+      <span class="status-pill ${past ? "done" : "soon"}">${past ? "✓ Completed" : "● Upcoming"}</span>
+      <h5></h5>
+      <ul class="meta">
+        <li><b>Date</b><span>${fmtLong(o2.d)}</span></li>
+        <li><b>Time</b><span></span></li>
+        <li><b>Where</b><span></span></li>
+        <li><b>${past ? "Given" : "Set aside"}</b><span class="gold">${money(past ? (o2.given || 0) : (o2.set_aside || 0))}</span></li>
+      </ul>
+      <p class="muted"></p>
+      ${past ? "" : `<a href="#join" class="btn btn-gold">Volunteer / RSVP</a>`}`;
+    box.querySelector("h5").textContent = o2.title;
+    const spans = box.querySelectorAll(".meta span");
+    spans[1].textContent = o2.time || "TBA"; spans[2].textContent = o2.location || "TBA";
+    box.querySelector("p.muted").textContent = o2.about || "";
+  }
+  function drawCal() {
+    root.querySelector("#cal-title").textContent = view.toLocaleDateString("en-US", { month: "long", year: "numeric" });
+    const first = view.getDay(), days = new Date(view.getFullYear(), view.getMonth() + 1, 0).getDate();
+    let html = "";
+    for (let i = 0; i < first; i++) html += `<span class="cal-cell empty"></span>`;
+    for (let dd = 1; dd <= days; dd++) {
+      const date = new Date(view.getFullYear(), view.getMonth(), dd);
+      const o = outings.find(x => same(x.d, date));
+      const cls = ["cal-cell", same(date, today) ? "today" : "", o ? (o.d < today ? "has past" : "has") : "", o && selected && same(o.d, selected.d) ? "sel" : ""].join(" ");
+      html += o ? `<button type="button" class="${cls}" data-date="${o.date}" aria-label="${dd}: ${o.title.replace(/"/g, "")}"><span>${dd}</span><i></i></button>`
+                : `<span class="${cls}"><span>${dd}</span></span>`;
+    }
+    const daysEl = root.querySelector("#cal-days");
+    daysEl.innerHTML = html;
+    daysEl.querySelectorAll("button[data-date]").forEach(b => b.addEventListener("click", () => {
+      selected = outings.find(x => x.date === b.dataset.date); drawCal();
+    }));
+    detail(selected);
+  }
+  root.querySelector("#cal-prev").addEventListener("click", () => { view = new Date(view.getFullYear(), view.getMonth() - 1, 1); selected = null; drawCal(); });
+  root.querySelector("#cal-next").addEventListener("click", () => { view = new Date(view.getFullYear(), view.getMonth() + 1, 1); selected = null; drawCal(); });
+  drawCal();
+})();
+
+/* ---------------- Access Pass forms → MailerLite (Request Access + Hard Copy Pre-Order) ---------------- */
+document.querySelectorAll("form.access-form").forEach(form => {
+  const msg = form.querySelector(".af-msg"), btn = form.querySelector(".af-btn");
+  const label = btn.dataset.label || "Submit";
+  const success = form.parentElement.querySelector(".af-success");
+  const done = () => { form.hidden = true; success.hidden = false; };
+  const reset = () => { btn.disabled = false; btn.querySelector(".af-label").textContent = label; btn.querySelector(".af-arrow").textContent = "→"; };
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    msg.textContent = "";
+    form.querySelectorAll(".af-field").forEach(f => f.classList.remove("bad"));
+    if (form.website.value) { done(); return; }               // bot filled the trap: pretend success
+    const name = form["fields[name]"], email = form["fields[email]"], phone = form["fields[phone]"];
+    let bad = false;
+    if (!name.value.trim()) { name.parentElement.classList.add("bad"); bad = true; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) { email.parentElement.classList.add("bad"); bad = true; }
+    if (phone.value.replace(/\D/g, "").length < 10) { phone.parentElement.classList.add("bad"); bad = true; }
+    if (bad) { msg.textContent = "Please add your name, a valid email and a phone number."; return; }
+    btn.disabled = true; btn.querySelector(".af-label").textContent = "Sending";
+    btn.querySelector(".af-arrow").textContent = "◌";
+    const data = new FormData(form); data.delete("website");
+    try {
+      const r = await fetch(form.action, { method: "POST", body: data });
+      const j = await r.json().catch(() => ({}));
+      if (r.ok && j.success !== false) return done();
+      throw new Error((j.errors && JSON.stringify(j.errors)) || "Request failed");
+    } catch (err) {
+      console.warn(label + ":", err);
+      msg.textContent = "Something went wrong. Please try again in a moment.";
+      reset();
+    }
+  });
+});
+
+/* ---------------- Behaviour ---------------- */
+function showTab(sec, tab) {
+  document.querySelectorAll(`.tab[data-sec="${sec}"]`).forEach(t => {
+    const on = t.dataset.tab === tab;
+    t.setAttribute("aria-selected", on);
+    document.getElementById(t.getAttribute("aria-controls")).classList.toggle("active", on);
+  });
+}
+document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => showTab(t.dataset.sec, t.dataset.tab)));
+
+// Links like #education-books open the right tab and scroll to its section
+function routeHash() {
+  const h = location.hash.slice(1);
+  const sec = SITE.find(s => h.startsWith(s.id + "-"));
+  if (!sec) return;
+  const tab = h.slice(sec.id.length + 1);
+  if (!sec.items.some(i => i.id === tab)) return;
+  showTab(sec.id, tab);
+  document.getElementById(sec.id).scrollIntoView({ behavior: "smooth" });
+}
+window.addEventListener("hashchange", routeHash);
+routeHash();
+
+// Menus
+const burger = $("#burger"), menu = $("#menu");
+const dds = document.querySelectorAll(".has-dropdown");
+function closeDropdowns(except) {
+  dds.forEach(d => { if (d !== except) { d.classList.remove("open"); d.querySelector("button").setAttribute("aria-expanded", "false"); } });
+}
+function closeMenu() {
+  menu.classList.remove("open"); burger.setAttribute("aria-expanded", "false"); closeDropdowns();
+  if (document.activeElement) document.activeElement.blur();
+}
+burger.addEventListener("click", () => burger.setAttribute("aria-expanded", menu.classList.toggle("open")));
+dds.forEach(d => d.querySelector("button").addEventListener("click", () => {
+  closeDropdowns(d);
+  d.querySelector("button").setAttribute("aria-expanded", d.classList.toggle("open"));
+}));
+document.querySelectorAll('.menu a, a[href^="#"]').forEach(a => a.addEventListener("click", () => {
+  if (a.closest(".menu")) closeMenu();
+}));
+document.addEventListener("click", e => { if (!e.target.closest(".has-dropdown")) closeDropdowns(); });
+
+// Highlight current section in the menu
+const navItems = menu.querySelectorAll(":scope > li");
+const ids = ["home", ...SITE.map(s => s.id)];
+const spy = new IntersectionObserver(entries => entries.forEach(en => {
+  if (en.isIntersecting) navItems.forEach((li, i) => li.classList.toggle("active", ids[i] === en.target.id));
+}), { rootMargin: "-45% 0px -50% 0px" });
+ids.forEach(id => spy.observe(document.getElementById(id)));
+
+// Reveal on scroll
+const rev = new IntersectionObserver(entries => entries.forEach(en => {
+  if (en.isIntersecting) { en.target.classList.add("in"); rev.unobserve(en.target); }
+}), { threshold: 0.12 });
+document.querySelectorAll(".reveal").forEach(el => rev.observe(el));
+
+$("#yr").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
