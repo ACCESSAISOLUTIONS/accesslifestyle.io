@@ -582,6 +582,20 @@
   .pay-cards svg { width: 52px; height: 33px; display: block; border-radius: 6px; box-shadow: 0 0 0 1px rgba(212,175,55,.25), 0 4px 12px rgba(0,0,0,.4); transition: transform .2s; }
   .pay-cards li:hover svg { transform: translateY(-2px); }
   .pay-by { font-size: .74rem; color: #6f6f6f; }
+  /* ---------- Business › Marketing (Access AI Solutions) ---------- */
+  .mkt-card { max-width: 860px; margin: 0 auto; padding: 46px 48px; border: 1px solid var(--line); border-radius: 18px;
+    background: radial-gradient(ellipse at 0% 0%, rgba(212,175,55,.12), transparent 55%), var(--black); }
+  .mkt-head h3 { font-family: "Playfair Display", serif; font-size: clamp(2rem, 4.5vw, 2.8rem); line-height: 1.1; margin: 10px 0 6px; }
+  .mkt-sub { color: var(--gold-light); font-size: .82rem; letter-spacing: .22em; text-transform: uppercase; margin-bottom: 22px; }
+  .mkt-lead { color: #d6d6d6; font-size: 1.05rem; line-height: 1.75; margin-bottom: 30px; }
+  .mkt-lead strong { color: var(--white); }
+  .mkt-h { font: 600 .74rem "Montserrat", sans-serif; letter-spacing: .26em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
+  .mkt-list { list-style: none; display: grid; gap: 14px; margin-bottom: 34px; }
+  .mkt-list li { display: flex; gap: 14px; align-items: flex-start; color: #cfcfcf; line-height: 1.55; }
+  .mkt-list li::before { content: ""; flex: none; width: 9px; height: 9px; margin-top: 8px; background: var(--gold); transform: rotate(45deg); box-shadow: 0 0 10px rgba(212,175,55,.5); }
+  .mkt-list b { color: var(--white); font-weight: 600; }
+  .mkt-btn { gap: 12px; }
+  @media (max-width: 560px) { .mkt-card { padding: 30px 22px; } }
 </style>
 </head>
 <body>
@@ -773,6 +787,7 @@
       <div><h4>Featured</h4><ul>
         <li><a href="#barber-money">Barber Money</a></li>
         <li><a href="#clothing">Access Lifestyle Clothing</a></li>
+        <li><a href="#business-marketing">Access AI Solutions</a></li>
         <li><a href="#join">Request Access</a></li>
       </ul></div>
       <div><h4>Connect</h4><ul><li><a href="https://www.instagram.com/accesslifestyle.io/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.tiktok.com/@accesslifestyle.io" target="_blank" rel="noopener">TikTok</a></li><li><a href="https://www.facebook.com/accesslifestyle.io" target="_blank" rel="noopener">Facebook</a></li><li><a href="#join">Contact</a></li></ul></div>
@@ -795,6 +810,27 @@
 </footer>
 
 
+<!-- Business › Marketing: Access AI Solutions -->
+<template id="tpl-marketing">
+  <div class="mkt-card">
+    <div class="mkt-head">
+      <div class="eyebrow">Business · Marketing</div>
+      <h3>Access <span class="gold-text">AI Solutions</span></h3>
+      <p class="mkt-sub">AI-powered ads by G. Oliver</p>
+    </div>
+    <p class="mkt-lead">Access AI Solutions is an AI-powered marketing firm that helps business owners and coaches get <strong>more clients and more revenue &mdash; with less of their time</strong>. From the first idea to the final cut, it handles your ads end to end: the strategy, the editing, the execution and the day-to-day management. Instead of throwing more people at the problem, Access AI Solutions builds AI-powered systems that capture what&rsquo;s working and repeat it again and again, so your growth runs on a proven process &mdash; not on luck.</p>
+    <h4 class="mkt-h">Why hire Access AI Solutions</h4>
+    <ul class="mkt-list">
+      <li><span><b>Done for you, end to end.</b> Strategy, editing, launch and daily ad management &mdash; handled.</span></li>
+      <li><span><b>AI-powered systems.</b> Find what&rsquo;s working, then scale it again and again.</span></li>
+      <li><span><b>Proven mentorship.</b> Trained 1-on-1 by people managing $1M+ a month in ad spend ($15M+ managed collectively).</span></li>
+      <li><span><b>All data, no luck.</b> Honest, numbers-driven decisions on every campaign.</span></li>
+      <li><span><b>Built to convert.</b> Ads designed to bring in clients and revenue, not just views.</span></li>
+    </ul>
+    <a class="btn btn-gold mkt-btn" href="https://accessaisolutions.io" target="_blank" rel="noopener">Visit accessaisolutions.io <span aria-hidden="true">&rarr;</span></a>
+  </div>
+</template>
+
 <script src="https://payhip.com/payhip.js"></script>
 <script>
 /* =====================================================================
@@ -802,6 +838,15 @@
    Edit this list to add, rename or reorder menu tabs and dropdown items.
    ===================================================================== */
 const SITE = [
+  {
+    id: "business", label: "Business", art: "B",
+    headline: 'Grow Your <span class="gold-text">Business.</span>',
+    intro: "Tools, partners and strategies to turn your hustle into more clients and more revenue.",
+    blurb: "Marketing for business owners and coaches.",
+    items: [
+      { id: "marketing", label: "Marketing", template: "tpl-marketing" }
+    ]
+  },
   {
     id: "clothing", label: "Clothing", art: "AL",
     headline: 'Access <span class="gold-text">Granted.</span>',
