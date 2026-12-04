@@ -27,7 +27,8 @@
     color: #fff; display: flex; align-items: center; justify-content: center;
     padding: 32px 16px; text-align: center; font-family: "Montserrat", sans-serif;
   }
-  main { display: flex; flex-direction: column; align-items: center; gap: 28px; animation: rise 1.4s ease-out both; }
+  main { display: flex; flex-direction: column; align-items: center; gap: 28px; }
+  .rule, h1 { animation: rise 1.4s ease-out both; }
   img { width: min(320px, 70vw); height: auto; mix-blend-mode: screen; animation: glow 4s ease-in-out infinite; }
   h1 {
     font-family: "Playfair Display", serif; font-weight: 900; font-size: clamp(42px, 10vw, 84px); line-height: 1.05;
@@ -36,7 +37,7 @@
   .rule { width: 80px; height: 2px; background: var(--grad); }
   @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
   @keyframes glow { 50% { filter: brightness(1.18); } }
-  @media (prefers-reduced-motion: reduce) { main, img { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .rule, h1, img { animation: none; } }
 </style>
 </head>
 <body>
