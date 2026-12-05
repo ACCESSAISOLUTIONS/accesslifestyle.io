@@ -4,47 +4,202 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Access Lifestyle | Coming Soon</title>
-<meta name="description" content="Access Lifestyle — something new is coming soon.">
+<meta name="description" content="Access Lifestyle. Something new is coming soon. Request access to be first in line.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#0a0a0a">
+<meta name="theme-color" content="#09090a">
 <meta property="og:title" content="Access Lifestyle | Coming Soon">
 <meta property="og:image" content="https://accesslifestyle.io/assets/al-square.png">
 <meta property="og:url" content="https://accesslifestyle.io/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Montserrat:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root { --gold: #d4af37; --grad: linear-gradient(135deg, #f8e08e 0%, #d4af37 45%, #9c7c1e 100%); }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html, body { height: 100%; }
-  body {
-    background: radial-gradient(ellipse at 50% 40%, rgba(212,175,55,.14), transparent 60%), #050505;
-    color: #fff; display: flex; align-items: center; justify-content: center;
-    padding: 32px 16px; text-align: center; font-family: "Montserrat", sans-serif;
-  }
-  main { display: flex; flex-direction: column; align-items: center; gap: 28px; }
-  .rule, h1 { animation: rise 1.4s ease-out both; }
-  img { width: min(320px, 70vw); height: auto; mix-blend-mode: screen; animation: glow 4s ease-in-out infinite; }
-  h1 {
-    font-family: "Playfair Display", serif; font-weight: 900; font-size: clamp(42px, 10vw, 84px); line-height: 1.05;
-    background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent;
-  }
-  .rule { width: 80px; height: 2px; background: var(--grad); }
-  @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
-  @keyframes glow { 50% { filter: brightness(1.18); } }
-  @media (prefers-reduced-motion: reduce) { .rule, h1, img { animation: none; } }
+:root{
+  --bg:#09090a;--panel:#121214;--ink:#f3efe6;--mute:#9a958b;--soft:#c9c3b6;
+  --hair:rgba(232,204,140,.16);--gold:#e2c47e;
+  --champ:linear-gradient(120deg,#9c7a35 0%,#e8cd8a 30%,#fff3d1 48%,#d9b464 66%,#8d6c2c 100%);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{min-height:100%}
+body{
+  min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;
+  padding:40px 18px;background:radial-gradient(ellipse 70% 50% at 50% 38%,rgba(226,196,126,.07),transparent 70%),var(--bg);
+  color:var(--ink);font:400 16px/1.6 Manrope,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+/* thin gold frame around the page */
+body::before{content:"";position:fixed;inset:14px;border:1px solid var(--hair);border-radius:26px;pointer-events:none}
+.champ{background:var(--champ);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stage{width:100%;max-width:460px;display:flex;flex-direction:column;align-items:center;text-align:center}
+
+/* ---- Logo: the A, with the key on its own layer ---- */
+.logo{position:relative;width:min(300px,72vw);aspect-ratio:1;transition:width 1.1s cubic-bezier(.65,0,.35,1)}
+.logo img{position:absolute;display:block}
+.logo .a{inset:0;width:100%;height:100%;mix-blend-mode:screen;
+  -webkit-mask-image:radial-gradient(circle at 50% 52%,#000 58%,transparent 71%);mask-image:radial-gradient(circle at 50% 52%,#000 58%,transparent 71%);opacity:0;filter:blur(14px);transform:scale(.94);
+  animation:fadeIn 1.8s cubic-bezier(.2,.7,.2,1) .25s forwards}
+/* key crop sits at x168 y328, 182x70 of the 512px logo */
+.keywrap{position:absolute;left:32.8125%;top:64.0625%;width:35.546875%;height:13.671875%;perspective:420px;opacity:0;mix-blend-mode:screen;
+  animation:fadeIn 1.8s cubic-bezier(.2,.7,.2,1) .25s forwards}
+.keywrap img{position:static;width:100%;height:100%;transform-origin:50% 51%}
+.turning .keywrap img{animation:turn 1.7s cubic-bezier(.55,0,.25,1) forwards}
+.glint{position:absolute;left:50%;top:70.5%;width:46%;aspect-ratio:1;transform:translate(-50%,-50%) scale(.4);border-radius:50%;
+  background:radial-gradient(circle,rgba(255,243,209,.55),rgba(226,196,126,.18) 35%,transparent 65%);opacity:0;pointer-events:none;mix-blend-mode:screen}
+.unlocked .glint{animation:glint 1.2s ease-out forwards}
+.unlocked .logo{width:min(150px,40vw)}
+
+.tag{margin-top:6px;font-size:11px;font-weight:500;letter-spacing:.42em;text-transform:uppercase;color:var(--mute);
+  opacity:0;animation:rise 1.2s ease-out 1.2s forwards;padding-left:.42em}
+
+/* ---- The block that unlocks ---- */
+.reveal{display:grid;grid-template-rows:0fr;width:100%;transition:grid-template-rows 1.1s cubic-bezier(.65,0,.35,1)}
+.reveal>div{overflow:hidden;min-height:0}
+.unlocked .reveal{grid-template-rows:1fr}
+.box{position:relative;margin:30px 2px 4px;padding:38px 30px 30px;border-radius:24px;
+  background:linear-gradient(180deg,rgba(24,24,27,.82),rgba(14,14,16,.9));text-align:left}
+.box .outline{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.box .outline rect{x:.5px;y:.5px;width:calc(100% - 1px);height:calc(100% - 1px);fill:none;stroke:url(#g);stroke-width:1;stroke-dasharray:2;stroke-dashoffset:2;vector-effect:non-scaling-stroke}
+.unlocked .box .outline rect{transition:stroke-dashoffset 1.6s cubic-bezier(.45,0,.2,1) .7s;stroke-dashoffset:0}
+.box>*:not(svg){opacity:0;transform:translateY(10px);transition:opacity .8s ease,transform .8s ease}
+.unlocked .box>*:not(svg){opacity:1;transform:none}
+.unlocked .box>*:nth-child(2){transition-delay:1.3s}
+.unlocked .box>*:nth-child(3){transition-delay:1.45s}
+.unlocked .box>*:nth-child(4){transition-delay:1.6s}
+.unlocked .box>*:nth-child(5){transition-delay:1.75s}
+
+.label{display:flex;align-items:center;gap:10px;font-size:11px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);justify-content:center}
+.label::before,.label::after{content:"";width:26px;height:1px;background:var(--champ)}
+h1{margin:12px 0 8px;text-align:center;font-weight:200;font-size:clamp(34px,8vw,44px);line-height:1.1;letter-spacing:-.01em}
+h1 strong{font-weight:300}
+.lead{text-align:center;color:var(--mute);font-size:15px;margin:0 auto 24px;max-width:330px}
+
+.field{display:block;margin-bottom:12px}
+.field span{display:block;font-size:12px;font-weight:500;letter-spacing:.06em;color:var(--soft);margin-bottom:6px}
+.field input{width:100%;min-height:48px;padding:11px 15px;border-radius:12px;border:1px solid var(--hair);background:rgba(9,9,10,.7);
+  color:var(--ink);font:16px Manrope,sans-serif;transition:border-color .2s,box-shadow .2s}
+.field input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(226,196,126,.14)}
+.field.bad input{border-color:#ff6b6b}
+.af-trap{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.btn{width:100%;min-height:50px;margin-top:8px;border:0;border-radius:999px;cursor:pointer;background:var(--champ);color:#141109;
+  font:600 15px/1 Manrope,sans-serif;letter-spacing:.04em;box-shadow:0 12px 30px -12px rgba(226,196,126,.55);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 16px 36px -12px rgba(226,196,126,.7)}
+.btn:disabled{opacity:.7;cursor:default;transform:none}
+.af-msg{min-height:1em;margin-top:10px;color:#ff8a8a;font-size:14px;text-align:center}
+.af-fine{margin-top:2px;color:var(--mute);font-size:12px;text-align:center}
+.af-success{text-align:center;padding:16px 0 6px}
+.af-success .ok{width:52px;height:52px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--gold);color:var(--gold);font-size:22px}
+.af-success h2{font-weight:300;font-size:24px}
+.af-success p{color:var(--mute);margin-top:6px;font-size:15px}
+
+.foot{margin-top:22px;font-size:12px;color:var(--mute);letter-spacing:.08em;opacity:0;transition:opacity 1s ease 2.2s}
+.foot a{color:var(--soft);text-decoration:none}
+.foot a:hover{color:var(--gold)}
+.unlocked .foot{opacity:1}
+
+@keyframes fadeIn{to{opacity:1;filter:none;transform:none}}
+@keyframes turn{0%{transform:rotateX(0)}100%{transform:rotateX(360deg)}}
+@keyframes glint{0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}30%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1.6)}}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+@media (max-width:480px){
+  body{padding:32px 14px}
+  body::before{inset:8px;border-radius:20px}
+  .box{padding:32px 20px 24px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important;transition-delay:0s!important}
+}
 </style>
 </head>
 <body>
-<main>
-  <img src="/assets/al-logo.png" alt="Access Lifestyle">
-  <div class="rule"></div>
-  <h1>Coming Soon</h1>
+<main class="stage" id="stage">
+  <div class="logo" role="img" aria-label="Access Lifestyle">
+    <img class="a" src="assets/al-a-nokey.png" alt="" width="512" height="512">
+    <span class="keywrap"><img src="assets/al-key.png" alt="" width="182" height="70"></span>
+    <span class="glint"></span>
+  </div>
+  <p class="tag">Coming Soon</p>
+
+  <div class="reveal">
+    <div>
+      <section class="box" aria-labelledby="ra-title">
+        <svg class="outline" aria-hidden="true">
+          <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#9c7a35"/><stop offset=".3" stop-color="#e8cd8a"/><stop offset=".48" stop-color="#fff3d1"/><stop offset=".66" stop-color="#d9b464"/><stop offset="1" stop-color="#8d6c2c"/>
+          </linearGradient></defs>
+          <rect rx="24" pathLength="1"/>
+        </svg>
+        <div class="label">Members First</div>
+        <h1 id="ra-title">Request <strong class="champ">Access</strong></h1>
+        <p class="lead">Something new is coming. Be first in line for new books, clothing drops and events.</p>
+        <div class="form-wrap">
+          <form class="access-form" novalidate action="https://assets.mailerlite.com/jsonp/2826461/forms/205198951539803387/subscribe" method="post">
+            <label class="field"><span>Full name</span><input type="text" name="fields[name]" autocomplete="name" required></label>
+            <label class="field"><span>Email address</span><input type="email" name="fields[email]" autocomplete="email" required></label>
+            <label class="field"><span>Phone number</span><input type="tel" name="fields[phone]" autocomplete="tel" inputmode="tel" required></label>
+            <input class="af-trap" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <input type="hidden" name="ml-submit" value="1">
+            <input type="hidden" name="anticsrf" value="true">
+            <button type="submit" class="btn af-btn">Request Access &rarr;</button>
+            <p class="af-msg" role="status" aria-live="polite"></p>
+            <p class="af-fine">Check your inbox to confirm. Unsubscribe anytime.</p>
+          </form>
+          <div class="af-success" hidden><div class="ok">✓</div><h2>Request received.</h2><p>Check your email and tap <strong>confirm</strong> to activate your access.</p></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <p class="foot">&copy; 2026 Access Lifestyle &middot; <a href="https://www.instagram.com/accesslifestyle.io/" target="_blank" rel="noopener">Instagram</a></p>
 </main>
+
+<script>
+// Opening sequence: logo fades in → key turns 360° → the Request Access block unlocks
+(() => {
+  const stage = document.getElementById("stage");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const unlock = () => stage.classList.add("unlocked");
+  if (reduce) { unlock(); return; }
+  setTimeout(() => stage.classList.add("turning"), 2000);
+  stage.querySelector(".keywrap img").addEventListener("animationend", unlock, { once: true });
+  setTimeout(unlock, 4600); // safety net
+})();
+
+// Request Access → MailerLite
+(() => {
+  const form = document.querySelector("form.access-form");
+  const msg = form.querySelector(".af-msg"), btn = form.querySelector(".af-btn");
+  const success = form.parentElement.querySelector(".af-success");
+  const done = () => { form.hidden = true; success.hidden = false; };
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    msg.textContent = "";
+    form.querySelectorAll(".field").forEach(f => f.classList.remove("bad"));
+    if (form.website.value) { done(); return; }
+    const name = form["fields[name]"], email = form["fields[email]"], phone = form["fields[phone]"];
+    let bad = false;
+    if (!name.value.trim()) { name.parentElement.classList.add("bad"); bad = true; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) { email.parentElement.classList.add("bad"); bad = true; }
+    if (phone.value.replace(/\D/g, "").length < 10) { phone.parentElement.classList.add("bad"); bad = true; }
+    if (bad) { msg.textContent = "Please add your name, a valid email and a phone number."; return; }
+    btn.disabled = true; btn.textContent = "Sending…";
+    const data = new FormData(form); data.delete("website");
+    try {
+      const r = await fetch(form.action, { method: "POST", body: data });
+      const j = await r.json().catch(() => ({}));
+      if (r.ok && j.success !== false) return done();
+      throw new Error((j.errors && JSON.stringify(j.errors)) || "Request failed");
+    } catch (err) {
+      console.warn("Request Access:", err);
+      msg.textContent = "Something went wrong. Please try again in a moment.";
+      btn.disabled = false; btn.innerHTML = "Request Access &rarr;";
+    }
+  });
+})();
+</script>
 </body>
 </html>
